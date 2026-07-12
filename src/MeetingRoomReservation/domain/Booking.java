@@ -1,8 +1,11 @@
 package MeetingRoomReservation.domain;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class Booking {
+    private static final AtomicLong bookingIdGenerator = new AtomicLong(0);
+
     private final String bookingId;
     private final String employeeId;
     private final String roomId;
@@ -10,8 +13,8 @@ public class Booking {
     private final LocalDateTime createdAt;
     private volatile BookingStatus bookingStatus;
 
-    public Booking(String bookingId, String employeeId, String roomId, TimeSlot timeSlot) {
-        this.bookingId = bookingId;
+    public Booking(String employeeId, String roomId, TimeSlot timeSlot) {
+        this.bookingId = "BK-" + bookingIdGenerator.incrementAndGet();
         this.employeeId = employeeId;
         this.roomId = roomId;
         this.timeSlot = timeSlot;
