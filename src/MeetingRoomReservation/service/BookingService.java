@@ -15,4 +15,5 @@ public interface BookingService {
     List<Booking> getBookingsForRoom(String roomId);
 
     List<Booking> getBookingsForEmployee(String employeeId);
+
 }

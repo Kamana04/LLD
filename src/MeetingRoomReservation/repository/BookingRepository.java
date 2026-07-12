@@ -14,4 +14,6 @@ public interface BookingRepository {
     List<Booking> findByRoomId(String roomId);
 
     List<Booking> findByEmployeeId(String employeeId);
+
+    Booking update(Booking booking);
 }

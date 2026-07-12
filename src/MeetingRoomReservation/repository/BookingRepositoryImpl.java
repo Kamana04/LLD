@@ -53,4 +53,17 @@ public class BookingRepositoryImpl implements BookingRepository {
         }
         return new ArrayList<>(employeeBookings);
     }
+
+    @Override
+    public Booking update(Booking booking) {
+        if (booking == null) {
+            throw new IllegalArgumentException("Booking cannot be null");
+        }
+
+        if (!bookings.containsKey(booking.getBookingId())) {
+            throw new IllegalArgumentException("Booking not found: " + booking.getBookingId());
+        }
+        bookings.put(booking.getBookingId(), booking);
+        return booking;
+    }
 }

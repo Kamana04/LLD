@@ -1,6 +1,7 @@
 package MeetingRoomReservation.service;
 
 import MeetingRoomReservation.domain.Booking;
+import MeetingRoomReservation.domain.BookingStatus;
 import MeetingRoomReservation.repository.BookingRepository;
 
 import java.util.Comparator;
@@ -25,7 +26,18 @@ public class BookingServiceImpl implements BookingService{
 
     @Override
     public boolean cancelBooking(String bookingId) {
-        return false;
+        if (bookingId == null || bookingId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Booking ID cannot be null or empty");
+        }
+        return bookingRepository.findById(bookingId).map(booking -> {
+            if (booking.isActive()) {
+                booking.setBookingStatus(BookingStatus.CANCELLED);
+                bookingRepository.update(booking);
+                return true;
+            }
+            return false;
+        })
+                .orElse(false);
     }
 
     @Override
@@ -53,4 +65,6 @@ public class BookingServiceImpl implements BookingService{
         return bookingRepository.findByEmployeeId(employeeId).stream()
                 .sorted(Comparator.comparing(b -> b.getTimeSlot().getStartTime())).toList();
     }
+
+
 }
