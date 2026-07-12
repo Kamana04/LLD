@@ -1,7 +1,9 @@
 package MeetingRoomReservation.service;
 
+import MeetingRoomReservation.domain.Booking;
 import MeetingRoomReservation.domain.MeetingRoom;
 import MeetingRoomReservation.domain.TimeSlot;
+import MeetingRoomReservation.repository.BookingRepository;
 import MeetingRoomReservation.repository.MeetingRoomRepository;
 
 import java.time.LocalDateTime;
@@ -11,9 +13,11 @@ import java.util.List;
 public class MeetingRoomServiceImpl implements MeetingRoomService {
 
     private final MeetingRoomRepository meetingRoomRepository;
+    private final BookingRepository bookingRepository;
 
-    public MeetingRoomServiceImpl(MeetingRoomRepository meetingRoomRepository) {
+    public MeetingRoomServiceImpl(MeetingRoomRepository meetingRoomRepository, BookingRepository bookingRepository) {
         this.meetingRoomRepository = meetingRoomRepository;
+        this.bookingRepository = bookingRepository;
     }
 
     @Override
@@ -65,6 +69,24 @@ public class MeetingRoomServiceImpl implements MeetingRoomService {
             throw new IllegalArgumentException("Time slot cannot be null");
         }
 
-        return false;
+        List<Booking> roomBookings = bookingRepository.findByRoomId(roomId);
+        if (roomBookings == null || roomBookings.isEmpty()) {
+            return true;
+        }
+        //check for overlap with active bookings
+        for (Booking booking : roomBookings) {
+            if (booking.overlaps(timeSlot)) {
+                return false;
+            }
+        }
+
+        return true;
     }
+    /**
+     * Gets the lock for a specific room.
+     * Used by the facade for thread-safe booking operations.
+     *
+     * @param roomId The room ID
+     * @return The lock for the room
+     */
 }

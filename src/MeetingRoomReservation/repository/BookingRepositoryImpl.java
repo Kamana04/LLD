@@ -1,0 +1,56 @@
+package MeetingRoomReservation.repository;
+
+import MeetingRoomReservation.domain.Booking;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+
+public class BookingRepositoryImpl implements BookingRepository {
+
+    private final ConcurrentMap<String, Booking> bookings = new ConcurrentHashMap<>();
+
+    private final Map<String, List<Booking>> bookingsByRoom = new ConcurrentHashMap<>();
+    private final Map<String, List<Booking>> bookingsByEmployee = new ConcurrentHashMap<>();
+
+    @Override
+    public Booking save(Booking booking) {
+        if (booking == null) {
+            throw new IllegalArgumentException("Booking can not be null");
+        }
+        bookings.put(booking.getBookingId(), booking);
+        return booking;
+    }
+
+    @Override
+    public Optional<Booking> findById(String bookingId) {
+        if (bookingId == null || bookingId.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(bookings.get(bookingId));
+    }
+
+    @Override
+    public List<Booking> findByRoomId(String roomId) {
+        if (roomId == null || roomId.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<Booking> roomBookings = bookingsByRoom.get(roomId);
+        if (roomBookings == null) {
+            return Collections.emptyList();
+        }
+        return new ArrayList<>(roomBookings);
+    }
+
+    @Override
+    public List<Booking> findByEmployeeId(String employeeId) {
+        if (employeeId == null || employeeId.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<Booking> employeeBookings = bookingsByEmployee.get(employeeId);
+        if (employeeBookings == null) {
+            return Collections.emptyList();
+        }
+        return new ArrayList<>(employeeBookings);
+    }
+}
