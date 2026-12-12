@@ -17,5 +17,23 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+    public String getFoodItemId() {
+        return foodItemId;
+    }
+
+    public String getItemName() {
+        return itemName;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
     // get sub total
+    public BigDecimal subTotal() {
+        return price.multiply(BigDecimal.valueOf(quantity));
+    }
 }

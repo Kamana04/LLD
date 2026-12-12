@@ -17,7 +17,7 @@ public class Order {
 
     private final List<OrderItem> items;
 
-   // private final BigDecimal totalAmount;
+    private final BigDecimal totalAmount;
     private final Instant createdAt = Instant.now();
 
     private OrderStatus status;
@@ -28,9 +28,9 @@ public class Order {
         this.restaurantId = restaurantId;
         this.items = new ArrayList<>(items);
         this.deliveryAddress = deliveryAddress;
-       /* this.totalAmount = items.stream()
-                .map(OrderItem::getSubTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);*/
+        this.totalAmount = items.stream()
+                .map(OrderItem::subTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         this.status = OrderStatus.CREATED;
     }
 
@@ -54,7 +54,4 @@ public class Order {
         return status;
     }
 
-   /* public BigDecimal getTotalAmount() {
-        return totalAmount;
-    }*/
 }

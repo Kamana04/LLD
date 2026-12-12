@@ -24,7 +24,4 @@ public class Restaurant {
         return name;
     }
 
-    //accept order
-
-    //reject order
 }
