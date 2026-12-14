@@ -5,7 +5,6 @@ import FoodDeliverySystem.enums.OrderStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Order {
@@ -34,24 +33,21 @@ public class Order {
         this.status = OrderStatus.CREATED;
     }
 
-    public String getCustomerId() {
-        return customerId;
-    }
-
-    public List<OrderItem> getItems() {
-        return Collections.unmodifiableList(items);
-    }
 
     public String getOrderId() {
         return orderId;
     }
 
-    public String getRestaurantId() {
-        return restaurantId;
-    }
 
     public OrderStatus getStatus() {
         return status;
     }
 
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
 }

@@ -24,11 +24,11 @@ public class Delivery {
         return id;
     }
 
-    public String getOrderId() {
-        return orderId;
-    }
-
     public DeliveryStatus getStatus() {
         return status;
+    }
+
+    public void setStatus(DeliveryStatus status) {
+        this.status = status;
     }
 }

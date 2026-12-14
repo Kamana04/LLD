@@ -2,6 +2,7 @@ package FoodDeliverySystem.domain;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Cart {
@@ -17,6 +18,14 @@ public class Cart {
 
     public Cart(String customerId) {
         this.customerId = customerId;
+    }
+
+    public List<CartItem> getItems() {
+        return List.copyOf(items.values());
+    }
+
+    public String getRestaurantId() {
+        return restaurantId;
     }
 
     // add item
@@ -54,5 +63,10 @@ public class Cart {
     public synchronized void clear() {
         items.clear();
         restaurantId = null;
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+
     }
 }

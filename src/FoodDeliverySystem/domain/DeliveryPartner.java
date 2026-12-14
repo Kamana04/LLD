@@ -11,8 +11,14 @@ public class DeliveryPartner extends User{
     }
 
     //reserve
+    public boolean reserve() {
+        return available.compareAndSet(true, false);
+    }
 
     //release
+    public void release() {
+        available.set(true);
+    }
 
 
     public AtomicBoolean getAvailable() {
